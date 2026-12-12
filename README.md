@@ -76,37 +76,12 @@ For an options page, `lib:SkinNames()` gives the skins there are now, by id: the
 `values` of an AceConfig select. `lib:Skins().libsink:GetOptions(toasts)` is
 LibSink's own choice of output.
 
-### Your own skin
+### More
 
-```lua
-local Cheers = LibStub("LibCheers-1.0")
-local skin = Cheers:NewFrameSkin("My look") -- draws in self.frame; brings Hide and IsMouseOver
-
-function skin:Show(info, settings, toaster)
-    self.frame = self.frame or Cheers:NewToastFrame("MyToast") -- drags and closes like the others
-    local accent = toaster:AccentFor(info)
-    -- fill in self.frame
-    Cheers:PlaceToast(self.frame, "TOP", 0, -150) -- or where the player dragged it
-    self.frame:Show()
-end
-
-function skin:Update(intro, fade, left) -- every frame, each 0 to 1
-    self.frame:SetAlpha(intro * (1 - fade))
-end
-
-Cheers:RegisterSkin("mylook", skin)
-```
-
-- `Usable()` says whether what the skin needs is there; `priority` makes it the
-  one for who chose none (ElvUI's card has 20, the card 0).
-- `instant = true` is for a skin that hands the toast to something else: it
-  needs only `name` and `Show`, and the next toast follows at once.
-- To restyle the card or the splash, `Cheers:NewCardSkin(name, style)` and
-  `Cheers:NewSplashSkin(name, style)` take a panel colour, a border, a font, an
-  accent and an icon crop (`LibCheersStyle` in `annotations/LibCheers.lua`).
-
-`RegisterSkin` raises an error naming what is missing. When a skin errors while
-it draws, the error goes to the error handler and the card takes over that toast.
+1. [Toasts in your addon](docs/01-toasts.md): keys and kinds, modules, an options
+   page, how it runs.
+2. [Skins](docs/02-skins.md): a look of your own, an adapter to something else, the
+   card or the splash restyled.
 
 ## Embedding
 
