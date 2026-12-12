@@ -1,0 +1,9 @@
+## Interface: 16001, 11509, 20506, 38002, 50504, 120007
+## Title: LibCheers-1.0
+## Notes: Toasts for addons: one queue, and a look the player chooses.
+## Author: Langmans
+## Version: @project-version@
+## X-License: MIT
+
+Libs\LibStub\LibStub.lua
+lib.xml

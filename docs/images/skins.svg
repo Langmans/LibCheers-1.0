@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="900" height="430" font-family="Verdana, Segoe UI, Arial, sans-serif" font-size="11">
+  <title>Two addons show toasts through one queue; the player's skin draws each: a card, a splash or a raid warning</title>
+  <defs>
+    <style>
+      .head { fill: #d8d8e0; font-size: 14px; font-weight: bold; }
+      .note { fill: #8a8fa3; }
+      .box { fill: #0f1117; stroke: #3a3f52; }
+      .white { fill: #ffffff; }
+      .hint { fill: #9ea3ab; }
+      .mid { text-anchor: middle; }
+      .arrow { fill: none; stroke: #8a8fa3; stroke-width: 1.500; }
+    </style>
+    <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#8a8fa3"/></marker>
+    <g id="sun"><circle r="5"/><path d="M0 -13v5M0 8v5M-13 0h5M8 0h5M-9 -9l3.500 3.500M5.500 5.500l3.500 3.500M9 -9l-3.500 3.500M-5.500 5.500l-3.500 3.500" stroke-width="2.500" stroke-linecap="round"/></g>
+    <radialGradient id="fade"><stop offset="0.600" stop-color="#000000" stop-opacity="0.850"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="900" height="430" rx="10" fill="#1b1d26"/>
+
+  <text class="head" x="20" y="34">One queue</text>
+  <rect class="box" x="20" y="56" width="180" height="40" rx="5"/><text class="white mid" x="110" y="80">Lightsworn: an aura is off</text>
+  <rect class="box" x="20" y="112" width="180" height="40" rx="5"/><text class="white mid" x="110" y="136">Huntsworn: your pet died</text>
+  <path class="arrow" d="M202 76C235 76 235 100 262 100" marker-end="url(#tip)"/>
+  <path class="arrow" d="M202 132C235 132 235 108 262 108" marker-end="url(#tip)"/>
+  <rect class="box" x="266" y="76" width="130" height="56" rx="5"/>
+  <text class="white mid" x="331" y="99">LibCheers</text><text class="note mid" x="331" y="116">one up, the rest wait</text>
+  <path class="arrow" d="M398 104H456" marker-end="url(#tip)"/>
+
+  <text class="head" x="470" y="34">Card</text><text class="note" x="515" y="34">near the top, small</text>
+  <rect x="470" y="60" width="400" height="84" fill="#474d54"/><rect x="471" y="61" width="398" height="82" fill="#0f1214"/>
+  <rect x="471" y="61" width="5" height="82" fill="#f58cba"/>
+  <rect x="488" y="76" width="50" height="50" fill="#3a2a10" stroke="#000000"/>
+  <g transform="translate(513,101) scale(1.300)" fill="#ffd970" stroke="#ffd970"><use href="#sun"/></g>
+  <text x="552" y="88" fill="#f58cba" font-size="13">Devotion Aura is off</text>
+  <text class="white" x="552" y="107">It is assigned to you.</text>
+  <text class="hint" x="552" y="125">Your key for Lightsworn casts it.</text>
+  <rect x="476" y="141" width="250" height="2" fill="#f58cba"/>
+
+  <text class="head" x="20" y="196">Splash</text><text class="note" x="82" y="196">in the middle, large</text>
+  <ellipse cx="225" cy="308" rx="215" ry="112" fill="url(#fade)"/>
+  <text class="mid" x="225" y="236" font-size="10" fill="#abd473">Huntsworn</text>
+  <rect x="145" y="244" width="160" height="1" fill="#abd473" opacity="0.600"/>
+  <g transform="translate(225,283)"><rect x="-19" y="-19" width="38" height="38" fill="#abd473" transform="rotate(45)"/><rect x="-17" y="-17" width="34" height="34" fill="#0d0d0f" transform="rotate(45)"/>
+    <path d="M-9 -8c3 5 5 5 9 5s6 0 9 -5c1 8 -1 15 -9 17c-8 -2 -10 -9 -9 -17z" fill="#c9a06a"/></g>
+  <text class="mid" x="225" y="339" font-size="16" fill="#ffebc7">Your pet died</text>
+  <text class="white mid" x="225" y="359">Revive it before you go on.</text>
+  <text class="hint mid" x="225" y="377">Right-click closes this.</text>
+  <rect x="175" y="390" width="100" height="2" fill="#abd473"/>
+
+  <text class="head" x="470" y="196">Raid warning</text><text class="note" x="580" y="196">one line of the game's big text</text>
+  <text class="mid" x="670" y="236" font-size="17" fill="#f58cba" stroke="#000000" stroke-width="3" paint-order="stroke">Devotion Aura is off: It is assigned to you.</text>
+
+  <text class="head" x="470" y="288">And the looks of what you have</text>
+  <text class="note" x="470" y="312">ElvUI and EllesmereUI: the card and the splash in their style.</text>
+  <text class="note" x="470" y="332">LibSink: floating text, chat and more. LS: Toasts: among its own.</text>
+  <text class="note" x="470" y="352">Anybody can add a skin.</text>
+</svg>
