@@ -1,9 +1,10 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/">
     <!-- What an addon that embeds the library includes. LibStub must be loaded before (the addon's
-         own copy, or this one's .toc). Core\ is the queue and the shared frame, Skins\ what draws;
+         own copy, or this one's .toc). Core\ is the texts, the queue and the shared frame, Skins\ what draws;
          the looks of other addons come after the card and the splash they are made from.
          LSToasts.lua comes last: it ends the loading. -->
     <Script file="LibCheers-1.0.lua"/>
+    <Script file="Core\Words.lua"/>
     <Script file="Core\Engine.lua"/>
     <Script file="Core\Frame.lua"/>
     <Script file="Skins\Card.lua"/>

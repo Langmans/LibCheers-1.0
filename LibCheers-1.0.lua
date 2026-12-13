@@ -7,7 +7,7 @@
 --   toasts:Show({ key = "full", title = "Your bags are full", icon = 133633 })
 
 -- MINOR goes up by one with every new feature, and a release's tag is the MINOR it ships (README).
-local MAJOR, MINOR = "LibCheers-1.0", 2
+local MAJOR, MINOR = "LibCheers-1.0", 3
 
 ---@type LibCheers?
 local lib = LibStub:NewLibrary(MAJOR, MINOR)

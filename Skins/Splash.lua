@@ -162,4 +162,4 @@ function lib:NewSplashSkin(name, style)
     return skin
 end
 
-lib:RegisterSkin("splash", lib:NewSplashSkin("Splash: large, in the middle", { frameName = "LibCheersSplash" }))
+lib:RegisterSkin("splash", lib:NewSplashSkin(lib.words.splash, { frameName = "LibCheersSplash" }))

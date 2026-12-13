@@ -28,7 +28,7 @@ local function Output(toaster)
     return output
 end
 
-local skin = { name = "Floating text and more (LibSink)", instant = true } --[[@as LibCheersSkin]]
+local skin = { name = lib.words.libSink, instant = true } --[[@as LibCheersSkin]]
 
 ---@return boolean
 function skin:Usable()

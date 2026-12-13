@@ -3,7 +3,15 @@
 -- code defines them. Not listed in the .toc, not in releases.
 
 ---The library, from LibStub("LibCheers-1.0").
+---What the library's own skins are called, in one language.
+---@class LibCheersWords
+---@field card string
+---@field splash string
+---@field raidWarning string
+---@field libSink string
+
 ---@class LibCheers
+---@field words LibCheersWords in the game's language
 ---@field pending boolean? a copy is loading: its files may add to the library
 ---@field ACCENT number[] { r, g, b }
 ---@field ICON number

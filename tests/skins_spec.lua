@@ -68,6 +68,29 @@ describe("the choice of skin", function()
     end)
 end)
 
+describe("the names of the library's own skins", function()
+    local ENGLISH = "Card: small, near the top"
+
+    it("are in the game's language", function()
+        assert.are.equal("Karte: klein, oben im Bild", NewClient({ locale = "deDE" }).lib:SkinNames().card)
+        assert.are.equal(ENGLISH, NewClient().lib:SkinNames().card)
+        assert.are.equal(ENGLISH, NewClient({ locale = "xxXX" }).lib:SkinNames().card, "one we don't have")
+    end)
+
+    it("are all there in every language of the game", function()
+        for _, locale in ipairs({ "deDE", "esES", "esMX", "frFR", "itIT", "koKR", "ptBR", "ruRU", "zhCN", "zhTW" }) do
+            local client = NewClient({ locale = locale })
+            client:loadLibSink()
+            local names = client.lib:SkinNames()
+            for _, id in ipairs({ "card", "splash", "raidwarning", "libsink" }) do
+                assert.is_string(names[id], locale .. " " .. id)
+            end
+            assert.are_not.equal(ENGLISH, names.card, locale)
+            assert.is_truthy(names.libsink:find("(LibSink)", 1, true), locale)
+        end
+    end)
+end)
+
 describe("the skin contract", function()
     local client, toasts
 

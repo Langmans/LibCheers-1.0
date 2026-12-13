@@ -9,7 +9,7 @@ if not lib.pending then return end
 ---@type {r: number, g: number, b: number}
 local color = { r = 1, g = 1, b = 1 }
 
-local skin = { name = "Raid warning: big text in the middle", instant = true } --[[@as LibCheersSkin]]
+local skin = { name = lib.words.raidWarning, instant = true } --[[@as LibCheersSkin]]
 
 ---@param info LibCheersToast
 ---@param _ LibCheersSettings

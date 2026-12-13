@@ -132,7 +132,7 @@ function lib:NewCardSkin(name, style)
     return skin
 end
 
-local card = lib:NewCardSkin("Card: small, near the top", {
+local card = lib:NewCardSkin(lib.words.card, {
     frameName = "LibCheersCard",
     panel = { 0.06, 0.07, 0.08, 0.94 },
     edge = { 0.28, 0.3, 0.33, 1 },

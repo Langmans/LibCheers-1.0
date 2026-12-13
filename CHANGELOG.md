@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### MINOR 3
+
+- The names of the library's own skins are in the language of the game.
+
 ### MINOR 2
 
 - `OnClick` on a toast: what a left-click on it does.

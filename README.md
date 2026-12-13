@@ -76,7 +76,8 @@ followed. Every field may be missing:
 | `sink` | LibSink's choice, kept by LibSink | |
 
 For an options page, `lib:SkinNames()` gives the skins there are now, by id: the
-`values` of an AceConfig select. `lib:Skins().libsink:GetOptions(toasts)` is
+`values` of an AceConfig select. The library's own are in the language of the game
+(since `MINOR` 3). `lib:Skins().libsink:GetOptions(toasts)` is
 LibSink's own choice of output.
 
 ### More
@@ -107,6 +108,13 @@ The major version is in the name: a change that breaks the API becomes
 `LibCheers-2.0`. Within it, `MINOR` (in `LibCheers-1.0.lua`) goes up by one with
 every new feature, and a release's tag is the MINOR it ships; CI fails on
 another.
+
+## Translations
+
+The library's few texts are in `Core\Words.lua`, for every language of the game.
+A better one is welcome as an issue or a pull request. They are not on
+CurseForge: its packager fills in no translations in a library that an addon
+embeds.
 
 ## Development
 

@@ -110,6 +110,9 @@ function NewClient(opts)
         client.frames[#client.frames + 1] = frame
         return frame
     end
+    function GetLocale()
+        return opts.locale or "enUS"
+    end
     function geterrorhandler()
         return function(message)
             client.errors[#client.errors + 1] = message
