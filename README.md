@@ -55,8 +55,11 @@ A toast needs `key` and `title`. It may have:
 | `sound` | `{ kit = 8959 }` or `{ file = 562387 }` |
 | `type` | its kind, for a look per kind |
 | `screenshot` | `true` takes a screenshot once it is fully there |
+| `OnClick` | a function for a left-click, which also closes the toast (since `MINOR` 2) |
 
 The player drags a toast with the left button and closes it with the right one.
+Looks that hand the toast on, such as a raid warning, LibSink or LS: Toasts, take
+no clicks and show no `hint`: say there what a click does.
 
 ### Settings
 

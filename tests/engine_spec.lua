@@ -141,6 +141,31 @@ describe("a toast", function()
         assert.are.equal("b title", client:title())
     end)
 
+    it("runs its OnClick on a left-click and closes, but not on a right-click or a drag", function()
+        local clicks = 0
+        local function clickable(key)
+            local toast = info(key)
+            toast.OnClick = function()
+                clicks = clicks + 1
+                assert.is_nil(client:title(), "closed first")
+            end
+            return toast
+        end
+        toasts:Show(clickable("a"))
+        local toast = client:toast()
+        toast.scripts.OnMouseDown(toast, "LeftButton")
+        toast.scripts.OnMouseUp(toast, "LeftButton")
+        assert.are.equal(1, clicks)
+        toasts:Show(clickable("b"))
+        toast.scripts.OnMouseDown(toast, "LeftButton")
+        toast.scripts.OnDragStart(toast)
+        toast.scripts.OnDragStop(toast)
+        toast.scripts.OnMouseUp(toast, "LeftButton")
+        assert.are.equal("b title", client:title())
+        toast.scripts.OnMouseUp(toast, "RightButton")
+        assert.are.equal(1, clicks)
+    end)
+
     it("stays where it was dragged, for its own addon, until that is reset", function()
         toasts:Show(info("a"))
         local toast, settings = client:toast(), client.settings

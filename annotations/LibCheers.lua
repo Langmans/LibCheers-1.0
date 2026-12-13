@@ -72,6 +72,7 @@
 ---@field type string? its kind, for a skin per kind
 ---@field sound LibCheersSound?
 ---@field screenshot boolean? take a screenshot once it is fully there
+---@field OnClick fun()? what a left-click does, besides closing it
 
 ---A sound: a file, or a sound kit.
 ---@class LibCheersSound
@@ -114,6 +115,7 @@
 ---A frame from NewToastFrame.
 ---@class LibCheersFrame: Frame
 ---@field dragging boolean? the mouse has it: nothing places it meanwhile
+---@field dragged boolean? it moved since the button went down: letting go is no click
 ---@field Portrait Texture
 ---@field PortraitRing Texture
 

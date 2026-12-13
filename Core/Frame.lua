@@ -1,6 +1,6 @@
 -- What every skin's frame does the same way, so a toast behaves alike whatever draws it: it sits on
 -- top of the UI and on screen, moves where it is dragged (the spot goes into the settings of the
--- addon whose toast it is) and closes on a right-click.
+-- addon whose toast it is), closes on a right-click and does what the toast says on a left one.
 
 local lib = LibStub("LibCheers-1.0") --[[@as LibCheers]]
 if not lib.pending then return end
@@ -16,7 +16,7 @@ end
 
 ---@param frame LibCheersFrame
 local function OnDragStart(frame)
-    frame.dragging = true
+    frame.dragging, frame.dragged = true, true
     frame:StartMoving()
 end
 
@@ -29,10 +29,20 @@ local function OnDragStop(frame)
     if settings and point then settings.pos = { point, relativePoint, x, y } end
 end
 
----@param _ Frame
+---@param frame LibCheersFrame
+local function OnMouseDown(frame)
+    frame.dragged = false
+end
+
+---A right-click closes the toast; so does a left-click on one with an OnClick, which then runs. The end
+---of a drag is no click.
+---@param frame LibCheersFrame
 ---@param button string
-local function OnMouseUp(_, button)
-    if button == "RightButton" then lib:HideCurrent() end
+local function OnMouseUp(frame, button)
+    local current = lib.engine.current
+    local OnClick = button == "LeftButton" and not frame.dragged and current and current.info.OnClick
+    if OnClick or button == "RightButton" then lib:HideCurrent() end
+    if OnClick then OnClick() end
 end
 
 ---A frame for a skin, hidden until the skin shows it.
@@ -47,6 +57,7 @@ function lib:NewToastFrame(name)
     frame:RegisterForDrag("LeftButton")
     frame:SetScript("OnDragStart", OnDragStart)
     frame:SetScript("OnDragStop", OnDragStop)
+    frame:SetScript("OnMouseDown", OnMouseDown)
     frame:SetScript("OnMouseUp", OnMouseUp)
     frame:Hide()
     return frame --[[@as LibCheersFrame]]
