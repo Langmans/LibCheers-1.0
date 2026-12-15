@@ -8,7 +8,12 @@
 
 Toasts for World of Warcraft addons: short messages that come up, wait while the
 mouse is on them, and fade. All addons that use the library share one queue, so
-two toasts never cover each other, and the player chooses how each addon's look:
+two toasts never cover each other, and the player chooses each addon's look.
+
+> [!NOTE]
+> **Inspiration:** the toast from my hunter addon Huntsworn. When Lightsworn needed toasts too, it
+> became a library.
+
 
 ![Two addons show toasts through one queue, one up at a time. Three looks: the card, small and near the top of the screen, with a coloured bar, an icon, a title, a line of text, a grey hint and a timer bar; the splash, large and in the middle, with the icon in a diamond; and the raid warning, one line of big text.](docs/images/skins.svg)
 
