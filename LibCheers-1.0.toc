@@ -4,6 +4,7 @@
 ## IconTexture: Interface\Icons\INV_Drink_05
 ## Author: Langmans
 ## Version: @project-version@
+## Category: Library
 ## X-License: MIT
 
 Libs\LibStub\LibStub.lua
