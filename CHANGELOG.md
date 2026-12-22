@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### MINOR 4
+
+- ElvUI's toasts have WindTools' shadow too, not only Eltruism's. Both now come from
+  [LibElvLook-1.0](https://github.com/Langmans/LibElvLook-1.0): an addon that
+  embeds LibCheers embeds that one as well, or its toasts have no shadow.
+
 ### MINOR 3
 
 - The names of the library's own skins are in the language of the game.

@@ -1,11 +1,12 @@
 -- A simulated WoW client for the library: frames that remember what was done to them, the clock,
--- sounds, and the addons a skin uses (ElvUI, Eltruism, EllesmereUI, LibSink, LS: Toasts), each only
+-- sounds, and the addons a skin uses (ElvUI, Eltruism, WindTools, EllesmereUI, LibSink, LS: Toasts), each only
 -- when a test asks for it. NewClient() resets the globals and loads the .toc's files (LibStub
 -- included) into a fresh state, so tests never share it.
 
 ---@class TestClientOptions
 ---@field elvui boolean? ElvUI loaded
 ---@field eltruism table|false|nil Eltruism with ElvUI: its shadow settings, or false for none yet
+---@field windtools boolean? WindTools with ElvUI, its shadows on or off
 ---@field ellesmere table|boolean? EllesmereUI loaded; a table's keys are taken away from its API
 ---@field lsToasts string? the global LS: Toasts lives in
 ---@field oldRaidWarning boolean? a client with RaidNotice_AddMessage
@@ -153,7 +154,7 @@ function NewClient(opts)
 
     -- ElvUI: its engine, and the methods its Toolkit gives every frame. Eltruism's shadow settings
     -- live in ElvUI's profile.
-    ElvUI, ElvUI_EltreumUI = nil, nil
+    ElvUI, ElvUI_EltreumUI, WindTools = nil, nil, nil
     if opts.elvui then
         function Region:SetTemplate(template)
             self.template = template
@@ -175,6 +176,14 @@ function NewClient(opts)
                 end,
             }
             ElvUI[1].db.ElvUI_EltreumUI = { skins = { shadow = opts.eltruism or nil } }
+        end
+        if opts.windtools ~= nil then
+            local skins = {}
+            function skins:CreateShadow(frame)
+                frame.shadow = newRegion({ wind = true })
+            end
+            WindTools = { { Modules = { Skins = skins } } }
+            ElvUI[1].private = { WT = { skins = { enable = true, shadow = opts.windtools } } }
         end
     end
 

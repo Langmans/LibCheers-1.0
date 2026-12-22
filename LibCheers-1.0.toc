@@ -8,4 +8,5 @@
 ## X-License: MIT
 
 Libs\LibStub\LibStub.lua
+Libs\LibElvLook-1.0\lib.xml
 lib.xml

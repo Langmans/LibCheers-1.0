@@ -171,8 +171,6 @@
 
 ---@class ElvUIFrame: Frame
 ---@field SetTemplate fun(self: ElvUIFrame, template: "Default"|"Transparent"?)
----@field CreateShadow fun(self: ElvUIFrame, length: number?) a shadow frame in .shadow
----@field shadow Frame?
 
 ---@class ElvUITexture: Texture
 ---@field SetTexCoords fun(self: ElvUITexture) ElvUI's icon crop
@@ -180,10 +178,9 @@
 ---@class ElvUIFontString: FontString
 ---@field FontTemplate fun(self: ElvUIFontString, font: string?, size: number?, style: string?)
 
----ElvUI's profile: its Crop Icons setting (0 none, 1 or 2 more and more), and Eltruism's shadows.
+---ElvUI's profile: its Crop Icons setting (0 none, 1 or 2 more and more).
 ---@class ElvUIProfile
 ---@field general {cropIcon: number?}?
----@field ElvUI_EltreumUI {skins: {shadow: {enable: boolean, length: number}?}?}?
 
 ---@class ElvUIEngine
 ---@field media {rgbvaluecolor: number[]?}?
@@ -192,12 +189,6 @@
 ---ElvUI's global: its engine in [1]; nil when it is not loaded.
 ---@type ElvUIEngine[]?
 ElvUI = nil
-
----@class EltruismAddon
----@field ShadowColor fun(self: EltruismAddon, shadow: Frame) colours a shadow as Eltruism's own
-
----@type EltruismAddon?
-ElvUI_EltreumUI = nil
 
 ---@class EllesmereUIApi
 ---@field ELLESMERE_GREEN {r: number, g: number, b: number}? the theme colour the player chose

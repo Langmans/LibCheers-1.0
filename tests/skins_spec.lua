@@ -360,6 +360,24 @@ describe("ElvUI's look", function()
             assert.is_nil(rawget(client:toast(), "shadow"))
         end
     end)
+
+    it("has WindTools' shadow when that is on", function()
+        local client = NewClient({ elvui = true, windtools = true })
+        client:toaster():Show({ key = "a", title = "t" })
+        assert.is_true(client:toast().shadow.wind)
+        client = NewClient({ elvui = true, windtools = false })
+        client:toaster():Show({ key = "a", title = "t" })
+        assert.is_nil(rawget(client:toast(), "shadow"))
+    end)
+
+    it("does without a shadow when LibElvLook is not there", function()
+        local client = NewClient({ elvui = true, eltruism = { enable = true, length = 4 } })
+        LibStub.libs["LibElvLook-1.0"] = nil
+        client:toaster():Show({ key = "a", title = "t" })
+        assert.are.equal("Transparent", client:toast().template)
+        assert.is_nil(rawget(client:toast(), "shadow"))
+        assert.are.same({}, client.errors)
+    end)
 end)
 
 describe("EllesmereUI's look", function()

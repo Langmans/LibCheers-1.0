@@ -1,6 +1,7 @@
 -- The card and the splash in ElvUI's look, through the methods its Toolkit gives every frame: its
--- backdrop, font and icon crop, its value colour as the accent, and Eltruism's shadow when that is
--- on. ElvUI is looked for when a toast comes, so it may load after the library.
+-- backdrop, font and icon crop, its value colour as the accent, and Eltruism's or WindTools' shadow
+-- when LibElvLook-1.0 is there. ElvUI and LibElvLook are looked for when a toast comes, so they may
+-- load after the library.
 
 local lib = LibStub("LibCheers-1.0") --[[@as LibCheers]]
 if not lib.pending then return end
@@ -33,17 +34,12 @@ local function CropIcon(icon)
     end
 end
 
----Its transparent backdrop, with Eltruism's shadow around it as around ElvUI's own panels.
+---Its transparent backdrop, with the shadow the player has around ElvUI's own panels.
 ---@param frame Frame
 local function Border(frame)
-    local elv = frame --[[@as ElvUIFrame]]
-    elv:SetTemplate("Transparent")
-    local eltruism = Engine().db.ElvUI_EltreumUI
-    ---@type {enable: boolean, length: number}?
-    local shadow = eltruism and eltruism.skins and eltruism.skins.shadow
-    if not ElvUI_EltreumUI or not shadow or not shadow.enable then return end
-    elv:CreateShadow(shadow.length)
-    ElvUI_EltreumUI:ShadowColor(elv.shadow --[[@as Frame]])
+    (frame --[[@as ElvUIFrame]]):SetTemplate("Transparent")
+    local look = LibStub("LibElvLook-1.0", true) --[[@as LibElvLook?]]
+    if look then look:SetShadow(frame) end
 end
 
 ---@param text FontString

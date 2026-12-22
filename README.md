@@ -22,7 +22,7 @@ two toasts never cover each other, and the player chooses each addon's look.
 | `card` | nothing | a small card near the top of the screen |
 | `splash` | nothing | a large panel in the middle |
 | `raidwarning` | nothing | one line of the game's big text |
-| `elvui`, `elvuisplash` | [ElvUI](https://tukui.org/elvui) | the card and the splash in ElvUI's look, with Eltruism's shadow when that is on |
+| `elvui`, `elvuisplash` | [ElvUI](https://tukui.org/elvui) | the card and the splash in ElvUI's look, with Eltruism's or WindTools' shadow when that is on ([needs LibElvLook](#embedding)) |
 | `ellesmere`, `ellesmeresplash` | EllesmereUI | the same in EllesmereUI's look |
 | `libsink` | LibSink-2.0, from any addon | one line, sent where the player picks: floating text, chat, MikSBT, ... |
 | `lstoasts` | LS: Toasts | a toast among LS: Toasts' own |
@@ -107,6 +107,10 @@ and include `Libs\LibCheers-1.0\lib.xml` after LibStub. LibStub keeps the newest
 copy, and a newer copy takes over the toasts, toasters and skins of an older one.
 The `.toc` also lets it load on its own, from the AddOns folder.
 
+Optional: [LibElvLook-1.0](https://github.com/Langmans/LibElvLook-1.0), embedded in
+your addon the same way, for the shadow around ElvUI's toasts (since `MINOR` 4).
+`lib.xml` does not load it, and without it those toasts have no shadow.
+
 ## Versions
 
 The major version is in the name: a change that breaks the API becomes
@@ -131,5 +135,5 @@ addons the skins use.
 ## License
 
 MIT, see [LICENSE](https://github.com/Langmans/LibCheers-1.0/blob/main/LICENSE).
-ElvUI, Eltruism, EllesmereUI, LibSink and LS: Toasts are only called, never
+ElvUI, Eltruism, WindTools, EllesmereUI, LibSink and LS: Toasts are only called, never
 copied.
